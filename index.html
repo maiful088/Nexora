@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090B13">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="NEXORA — Explore Beyond Limits.">
+  <title>NEXORA</title>
+
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="app">
+
+    <header class="app-header">
+      <span class="brand-name">NEXORA</span>
+      <span class="brand-tagline">Explore Beyond Limits.</span>
+    </header>
+
+    <main class="app-main" id="main">
+
+      <section class="page" data-page="home">
+        <h1 class="page-title">Home</h1>
+        <div class="placeholder-card">
+          <p>Home পেজ এখানে আসবে।</p>
+          <p class="muted">Phase 02A-তে তৈরি হবে।</p>
+        </div>
+      </section>
+
+      <section class="page" data-page="explore" hidden>
+        <h1 class="page-title">Explore</h1>
+        <div class="placeholder-card">
+          <p>Explore পেজ এখানে আসবে।</p>
+          <p class="muted">Phase 02A-তে তৈরি হবে।</p>
+        </div>
+      </section>
+
+      <section class="page" data-page="flow" hidden>
+        <h1 class="page-title">NEXORA FLOW</h1>
+        <div class="placeholder-card">
+          <p>FLOW পেজ এখানে আসবে।</p>
+          <p class="muted">UI Phase 02B-তে, কাজ Phase 04-এ তৈরি হবে।</p>
+        </div>
+      </section>
+
+      <section class="page" data-page="my-space" hidden>
+        <h1 class="page-title">My Space</h1>
+        <div class="placeholder-card">
+          <p>My Space পেজ এখানে আসবে।</p>
+          <p class="muted">Phase 02B-তে তৈরি হবে।</p>
+        </div>
+      </section>
+
+    </main>
+
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <a class="nav-item" href="#home" data-nav="home">
+        <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path d="M3 10.5 12 3l9 7.5"/>
+          <path d="M5 9.5V21h14V9.5"/>
+        </svg>
+        <span>Home</span>
+      </a>
+
+      <a class="nav-item" href="#explore" data-nav="explore">
+        <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="m15.5 8.5-2 5-5 2 2-5z"/>
+        </svg>
+        <span>Explore</span>
+      </a>
+
+      <a class="nav-item nav-item--flow" href="#flow" data-nav="flow">
+        <span class="nav-flow-icon">
+          <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M13 2 4 14h7l-1 8 9-12h-7z"/>
+          </svg>
+        </span>
+        <span>FLOW</span>
+      </a>
+
+      <a class="nav-item" href="#my-space" data-nav="my-space">
+        <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="8" r="4"/>
+          <path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>
+        </svg>
+        <span>My Space</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
