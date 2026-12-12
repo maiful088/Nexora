@@ -23,22 +23,70 @@
 
     <main class="app-main" id="main">
 
+      <!-- HOME -->
       <section class="page" data-page="home">
-        <h1 class="page-title">Home</h1>
-        <div class="placeholder-card">
-          <p>Home পেজ এখানে আসবে।</p>
-          <p class="muted">Phase 02A-তে তৈরি হবে।</p>
+        <div class="welcome">
+          <h1 class="welcome__title">Welcome to NEXORA</h1>
+          <p class="welcome__text">Explore a smarter digital experience.</p>
         </div>
+
+        <form class="search-bar" id="home-search-form" role="search">
+          <label class="visually-hidden" for="home-search">Search tools</label>
+          <span class="search-bar__icon" data-icon="search"></span>
+          <input id="home-search" class="search-bar__input" type="search" name="q"
+                 placeholder="Search tools…" autocomplete="off" enterkeyhint="search" maxlength="100">
+          <button class="search-bar__btn search-bar__btn--submit" type="submit" aria-label="Search">
+            <span data-icon="arrow"></span>
+          </button>
+        </form>
+
+        <section class="section" aria-labelledby="home-featured-title">
+          <h2 class="section__title" id="home-featured-title">Featured Tools</h2>
+          <div class="featured-row" id="home-featured" tabindex="0" role="region" aria-label="Featured tools"></div>
+        </section>
+
+        <section class="section" aria-labelledby="home-quick-title">
+          <h2 class="section__title" id="home-quick-title">Quick Access</h2>
+          <div class="quick-grid" id="home-quick"></div>
+        </section>
+
+        <section class="section" aria-labelledby="home-recent-title">
+          <h2 class="section__title" id="home-recent-title">Recent Tools</h2>
+          <div id="home-recent"></div>
+        </section>
+
+        <a class="flow-promo" href="#flow">
+          <span class="flow-promo__icon" data-icon="flow"></span>
+          <span>
+            <p class="flow-promo__title">NEXORA FLOW</p>
+            <p class="flow-promo__text">Connect steps into one workflow.</p>
+          </span>
+          <span class="flow-promo__arrow" data-icon="arrow"></span>
+        </a>
+
+        <a class="btn btn--primary btn--block" href="#explore">Explore All Tools</a>
       </section>
 
+      <!-- EXPLORE -->
       <section class="page" data-page="explore" hidden>
         <h1 class="page-title">Explore</h1>
-        <div class="placeholder-card">
-          <p>Explore পেজ এখানে আসবে।</p>
-          <p class="muted">Phase 02A-তে তৈরি হবে।</p>
+
+        <div class="search-bar">
+          <label class="visually-hidden" for="explore-search">Search tools</label>
+          <span class="search-bar__icon" data-icon="search"></span>
+          <input id="explore-search" class="search-bar__input" type="search"
+                 placeholder="Search tools…" autocomplete="off" enterkeyhint="done" maxlength="100">
+          <button id="explore-clear" class="search-bar__btn" type="button" aria-label="Clear search" hidden>
+            <span data-icon="close"></span>
+          </button>
         </div>
+
+        <div class="chip-row" id="explore-chips" role="group" aria-label="Filter by category"></div>
+        <p class="result-count" id="explore-count" aria-live="polite"></p>
+        <div class="tool-list" id="explore-list"></div>
       </section>
 
+      <!-- FLOW (Phase 02B-তে তৈরি হবে) -->
       <section class="page" data-page="flow" hidden>
         <h1 class="page-title">NEXORA FLOW</h1>
         <div class="placeholder-card">
@@ -47,6 +95,7 @@
         </div>
       </section>
 
+      <!-- MY SPACE (Phase 02B-তে তৈরি হবে) -->
       <section class="page" data-page="my-space" hidden>
         <h1 class="page-title">My Space</h1>
         <div class="placeholder-card">
