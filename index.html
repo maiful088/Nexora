@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="bn">
 <head>
@@ -13,6 +14,7 @@
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/responsive.css">
 </head>
+
 <body>
   <div class="app">
 
@@ -25,6 +27,7 @@
 
       <!-- HOME -->
       <section class="page" data-page="home">
+
         <div class="welcome">
           <h1 class="welcome__title">Welcome to NEXORA</h1>
           <p class="welcome__text">Explore a smarter digital experience.</p>
@@ -33,16 +36,36 @@
         <form class="search-bar" id="home-search-form" role="search">
           <label class="visually-hidden" for="home-search">Search tools</label>
           <span class="search-bar__icon" data-icon="search"></span>
-          <input id="home-search" class="search-bar__input" type="search" name="q"
-                 placeholder="Search tools…" autocomplete="off" enterkeyhint="search" maxlength="100">
-          <button class="search-bar__btn search-bar__btn--submit" type="submit" aria-label="Search">
+
+          <input
+            id="home-search"
+            class="search-bar__input"
+            type="search"
+            name="q"
+            placeholder="Search tools…"
+            autocomplete="off"
+            enterkeyhint="search"
+            maxlength="100"
+          >
+
+          <button
+            class="search-bar__btn search-bar__btn--submit"
+            type="submit"
+            aria-label="Search"
+          >
             <span data-icon="arrow"></span>
           </button>
         </form>
 
         <section class="section" aria-labelledby="home-featured-title">
           <h2 class="section__title" id="home-featured-title">Featured Tools</h2>
-          <div class="featured-row" id="home-featured" tabindex="0" role="region" aria-label="Featured tools"></div>
+          <div
+            class="featured-row"
+            id="home-featured"
+            tabindex="0"
+            role="region"
+            aria-label="Featured tools"
+          ></div>
         </section>
 
         <section class="section" aria-labelledby="home-quick-title">
@@ -57,92 +80,172 @@
 
         <a class="flow-promo" href="#flow">
           <span class="flow-promo__icon" data-icon="flow"></span>
+
           <span>
             <p class="flow-promo__title">NEXORA FLOW</p>
             <p class="flow-promo__text">Connect steps into one workflow.</p>
           </span>
+
           <span class="flow-promo__arrow" data-icon="arrow"></span>
         </a>
 
-        <a class="btn btn--primary btn--block" href="#explore">Explore All Tools</a>
+        <a class="btn btn--primary btn--block" href="#explore">
+          Explore All Tools
+        </a>
+
       </section>
+
 
       <!-- EXPLORE -->
       <section class="page" data-page="explore" hidden>
+
         <h1 class="page-title">Explore</h1>
 
         <div class="search-bar">
           <label class="visually-hidden" for="explore-search">Search tools</label>
           <span class="search-bar__icon" data-icon="search"></span>
-          <input id="explore-search" class="search-bar__input" type="search"
-                 placeholder="Search tools…" autocomplete="off" enterkeyhint="done" maxlength="100">
-          <button id="explore-clear" class="search-bar__btn" type="button" aria-label="Clear search" hidden>
+
+          <input
+            id="explore-search"
+            class="search-bar__input"
+            type="search"
+            placeholder="Search tools…"
+            autocomplete="off"
+            enterkeyhint="done"
+            maxlength="100"
+          >
+
+          <button
+            id="explore-clear"
+            class="search-bar__btn"
+            type="button"
+            aria-label="Clear search"
+            hidden
+          >
             <span data-icon="close"></span>
           </button>
         </div>
 
-        <div class="chip-row" id="explore-chips" role="group" aria-label="Filter by category"></div>
+        <div
+          class="chip-row"
+          id="explore-chips"
+          role="group"
+          aria-label="Filter by category"
+        ></div>
+
         <p class="result-count" id="explore-count" aria-live="polite"></p>
+
         <div class="tool-list" id="explore-list"></div>
+
       </section>
 
-      <!-- FLOW (Phase 02B-তে তৈরি হবে) -->
+
+      <!-- FLOW (Phase 02B) -->
       <section class="page" data-page="flow" hidden>
+
         <h1 class="page-title">NEXORA FLOW</h1>
-        <div class="placeholder-card">
-          <p>FLOW পেজ এখানে আসবে।</p>
-          <p class="muted">UI Phase 02B-তে, কাজ Phase 04-এ তৈরি হবে।</p>
-        </div>
+
+        <div id="flow-root"></div>
+
       </section>
 
-      <!-- MY SPACE (Phase 02B-তে তৈরি হবে) -->
+
+      <!-- MY SPACE (Phase 02B) -->
       <section class="page" data-page="my-space" hidden>
+
         <h1 class="page-title">My Space</h1>
-        <div class="placeholder-card">
-          <p>My Space পেজ এখানে আসবে।</p>
-          <p class="muted">Phase 02B-তে তৈরি হবে।</p>
-        </div>
+
+        <div id="myspace-root"></div>
+
       </section>
 
     </main>
 
+
+    <!-- BOTTOM NAVIGATION -->
     <nav class="bottom-nav" aria-label="Main navigation">
+
       <a class="nav-item" href="#home" data-nav="home">
-        <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <svg
+          class="nav-svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          focusable="false"
+        >
           <path d="M3 10.5 12 3l9 7.5"/>
           <path d="M5 9.5V21h14V9.5"/>
         </svg>
         <span>Home</span>
       </a>
 
+
       <a class="nav-item" href="#explore" data-nav="explore">
-        <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <svg
+          class="nav-svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          focusable="false"
+        >
           <circle cx="12" cy="12" r="9"/>
           <path d="m15.5 8.5-2 5-5 2 2-5z"/>
         </svg>
         <span>Explore</span>
       </a>
 
+
       <a class="nav-item nav-item--flow" href="#flow" data-nav="flow">
         <span class="nav-flow-icon">
-          <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <svg
+            class="nav-svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            focusable="false"
+          >
             <path d="M13 2 4 14h7l-1 8 9-12h-7z"/>
           </svg>
         </span>
         <span>FLOW</span>
       </a>
 
+
       <a class="nav-item" href="#my-space" data-nav="my-space">
-        <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <svg
+          class="nav-svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          focusable="false"
+        >
           <circle cx="12" cy="8" r="4"/>
           <path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>
         </svg>
         <span>My Space</span>
       </a>
+
     </nav>
 
   </div>
 
   <script type="module" src="js/app.js"></script>
+
 </body>
 </html>
