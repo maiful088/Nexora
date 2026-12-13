@@ -1,7 +1,9 @@
+
 // NEXORA — Explore page UI
 import { CATEGORIES } from '../data/tools.js';
 import { searchTools } from '../search.js';
 import { createToolCard, createStateBox } from './components.js';
+import { openTool } from '../features/tools/tool-sheet.js';
 
 const state = { query: '', category: 'all' };
 let els = null;
@@ -30,7 +32,14 @@ function render() {
   }
 
   els.count.textContent = results.length === 1 ? '1 tool' : `${results.length} tools`;
-  els.list.replaceChildren(...results.map((tool) => createToolCard(tool)));
+
+  els.list.replaceChildren(
+    ...results.map((tool) =>
+      createToolCard(tool, {
+        onOpen: (selectedTool) => openTool(selectedTool.id),
+      })
+    )
+  );
 }
 
 function resetFilters() {
@@ -44,6 +53,7 @@ function resetFilters() {
 export function showInExplore({ query = '', category = 'all' } = {}) {
   state.query = query;
   state.category = category;
+
   if (els) {
     els.input.value = query;
     render();
@@ -61,7 +71,10 @@ export function initExplore() {
     count: page.querySelector('#explore-count'),
     list: page.querySelector('#explore-list'),
   };
-  if (Object.values(els).some((node) => !node)) throw new Error('Explore elements missing');
+
+  if (Object.values(els).some((node) => !node)) {
+    throw new Error('Explore elements missing');
+  }
 
   els.chips.replaceChildren(
     ...CATEGORIES.map((category) => {
@@ -77,6 +90,7 @@ export function initExplore() {
   els.chips.addEventListener('click', (event) => {
     const chip = event.target.closest('button[data-category]');
     if (!chip) return;
+
     state.category = chip.dataset.category;
     render();
   });

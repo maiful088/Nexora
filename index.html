@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/tools.css">
 </head>
 
 <body>
@@ -95,7 +96,6 @@
 
       </section>
 
-
       <!-- EXPLORE -->
       <section class="page" data-page="explore" hidden>
 
@@ -139,7 +139,6 @@
 
       </section>
 
-
       <!-- FLOW (Phase 02B) -->
       <section class="page" data-page="flow" hidden>
 
@@ -148,7 +147,6 @@
         <div id="flow-root"></div>
 
       </section>
-
 
       <!-- MY SPACE (Phase 02B) -->
       <section class="page" data-page="my-space" hidden>
@@ -161,6 +159,30 @@
 
     </main>
 
+    <!-- TOOL SHEET (Calculator Overlay) -->
+    <div
+      class="tool-sheet"
+      id="tool-sheet"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="tool-sheet-title"
+      hidden
+    >
+      <header class="tool-sheet__header">
+        <h2 class="tool-sheet__title" id="tool-sheet-title"></h2>
+
+        <button
+          class="tool-sheet__close"
+          id="tool-sheet-close"
+          type="button"
+          aria-label="বন্ধ করুন / Close"
+        >
+          <span data-icon="close"></span>
+        </button>
+      </header>
+
+      <div class="tool-sheet__body" id="tool-sheet-body"></div>
+    </div>
 
     <!-- BOTTOM NAVIGATION -->
     <nav class="bottom-nav" aria-label="Main navigation">
@@ -183,7 +205,6 @@
         <span>Home</span>
       </a>
 
-
       <a class="nav-item" href="#explore" data-nav="explore">
         <svg
           class="nav-svg"
@@ -201,7 +222,6 @@
         </svg>
         <span>Explore</span>
       </a>
-
 
       <a class="nav-item nav-item--flow" href="#flow" data-nav="flow">
         <span class="nav-flow-icon">
@@ -221,7 +241,6 @@
         </span>
         <span>FLOW</span>
       </a>
-
 
       <a class="nav-item" href="#my-space" data-nav="my-space">
         <svg

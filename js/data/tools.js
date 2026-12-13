@@ -1,3 +1,4 @@
+
 // NEXORA — Tool Registry (Single Source of Truth)
 // Home, Explore ও Search সবাই এখান থেকেই তথ্য পড়ে।
 // নতুন টুল যোগ করতে শুধু TOOLS অ্যারেতে একটি অবজেক্ট বসান।
@@ -20,7 +21,7 @@ export const TOOLS = [
     category: 'calculation',
     icon: 'calculator',
     featured: true,
-    available: false,
+    available: true,
     keywords: ['math', 'arithmetic', 'ক্যালকুলেটর', 'হিসাব', 'গণনা'],
   },
   {
