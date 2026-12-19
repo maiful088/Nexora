@@ -3,6 +3,7 @@ import { initNavigation } from './navigation.js';
 import { hydrateIcons, createStateBox } from './ui/components.js';
 import { initExplore } from './ui/explore.js';
 import { initHome } from './ui/home.js';
+import { initHomeVideo } from './ui/home-video.js';
 import { initFlow } from './ui/flow.js';
 import { initMySpace } from './ui/myspace.js';
 import { initToolSheet } from './features/tools/tool-sheet.js';
@@ -37,5 +38,6 @@ safeInit('tool-sheet', initToolSheet);
 
 safeInit('explore', initExplore);
 safeInit('home', initHome);
+safeInit('home-video', initHomeVideo);
 safeInit('flow', initFlow);
 safeInit('my-space', initMySpace);
