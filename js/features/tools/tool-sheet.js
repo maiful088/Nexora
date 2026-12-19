@@ -1,9 +1,17 @@
 // NEXORA — Tool sheet: টুল খোলা/বন্ধ করার একক জায়গা (overlay)
 // Android Back চাপলে আগে sheet বন্ধ হয়, অ্যাপ বা পেজ বদলায় না।
 import { createCalculator } from './calculator.js';
+import { createConverter } from './converter.js';
+import { createTextToolkit } from './text-toolkit.js';
+import { createQrGenerator } from './qr-generator.js';
+import { createPasswordGenerator } from './password-generator.js';
 
 const TOOL_FACTORIES = {
   calculator: { title: 'Calculator', create: createCalculator },
+  'unit-converter': { title: 'Unit Converter', create: createConverter },
+  'text-toolkit': { title: 'Text Toolkit', create: createTextToolkit },
+  'qr-generator': { title: 'QR Generator', create: createQrGenerator },
+  'password-generator': { title: 'Password Generator', create: createPasswordGenerator },
 };
 
 let sheet = null;
@@ -17,11 +25,21 @@ function isOpen() {
   return sheet && !sheet.hidden;
 }
 
+// body-তে থাকা tool root-কে dispose জানিয়ে body খালি করে।
+// সংবেদনশীল ডেটা (পাসওয়ার্ড) মুছতে বন্ধ হওয়ার আগে ও নতুন tool বসানোর আগে ব্যবহৃত।
+// body null হলে কিছু না করে ফেরত।
+function disposeBody() {
+  if (!body) return;
+  const root = body.firstElementChild;
+  if (root) root.dispatchEvent(new Event('pwg:dispose'));
+  body.replaceChildren();
+}
+
 // history থেকে ফেরা (Back) বা বাটন — দুটোই এই একটি জায়গা দিয়ে যায়
 function hideSheet({ fromHistory }) {
   if (!isOpen()) return;
   sheet.hidden = true;
-  body.replaceChildren();
+  disposeBody();
   document.body.classList.remove('tool-open');
   if (!fromHistory && pushedHistory) {
     pushedHistory = false;
@@ -38,7 +56,8 @@ export function openTool(toolId, trigger = document.activeElement) {
 
   lastTrigger = trigger;
   titleNode.textContent = entry.title;
-  body.replaceChildren(entry.create());
+  disposeBody();
+  body.append(entry.create());
   sheet.hidden = false;
   document.body.classList.add('tool-open');
 

@@ -1,4 +1,3 @@
-
 // NEXORA — Tool Registry (Single Source of Truth)
 // Home, Explore ও Search সবাই এখান থেকেই তথ্য পড়ে।
 // নতুন টুল যোগ করতে শুধু TOOLS অ্যারেতে একটি অবজেক্ট বসান।
@@ -31,7 +30,7 @@ export const TOOLS = [
     category: 'utility',
     icon: 'ruler',
     featured: false,
-    available: false,
+    available: true,
     keywords: ['length', 'weight', 'temperature', 'convert', 'ইউনিট', 'রূপান্তর', 'দৈর্ঘ্য', 'ওজন', 'তাপমাত্রা'],
   },
   {
@@ -41,7 +40,7 @@ export const TOOLS = [
     category: 'text',
     icon: 'text',
     featured: true,
-    available: false,
+    available: true,
     keywords: ['word counter', 'character', 'uppercase', 'lowercase', 'টেক্সট', 'শব্দ', 'অক্ষর'],
   },
   {
@@ -51,7 +50,7 @@ export const TOOLS = [
     category: 'qr',
     icon: 'qr',
     featured: true,
-    available: false,
+    available: true,
     keywords: ['qr code', 'link', 'url', 'কিউআর', 'লিংক'],
   },
   {
@@ -61,7 +60,7 @@ export const TOOLS = [
     category: 'security',
     icon: 'lock',
     featured: false,
-    available: false,
+    available: true,
     keywords: ['password', 'secure', 'random', 'পাসওয়ার্ড', 'নিরাপদ'],
   },
 ];

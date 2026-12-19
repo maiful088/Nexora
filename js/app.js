@@ -1,4 +1,3 @@
-
 // NEXORA — App entry point
 import { initNavigation } from './navigation.js';
 import { hydrateIcons, createStateBox } from './ui/components.js';
@@ -34,10 +33,8 @@ function safeInit(pageId, init) {
 initNavigation();
 hydrateIcons();
 
-// Calculator overlay চালু করা
 safeInit('tool-sheet', initToolSheet);
 
-// পেজগুলো Initialize
 safeInit('explore', initExplore);
 safeInit('home', initHome);
 safeInit('flow', initFlow);

@@ -1,4 +1,4 @@
-/* NEXORA — Tool sheet ও Calculator (existing theme variables ব্যবহার) */
+/* NEXORA — Tool sheet, Calculator, Unit Converter ও Text Toolkit (existing theme variables ব্যবহার) */
 
 .tool-open {
   overflow: hidden;
@@ -155,3 +155,985 @@
   outline: 2px solid var(--blue);
   outline-offset: 2px;
 }
+
+/* Unit Converter ---------------------------------------------------------- */
+
+.conv {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 460px;
+  margin: 0 auto;
+}
+
+.conv__chips {
+  display: flex;
+  gap: var(--space-2);
+  overflow-x: auto;
+  padding-bottom: var(--space-1);
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.conv__chips::-webkit-scrollbar {
+  display: none;
+}
+
+.conv__chip {
+  flex: 0 0 auto;
+  min-height: 40px;
+  padding: 0 var(--space-4);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.conv__chip--active {
+  color: #fff;
+  background: linear-gradient(90deg, var(--blue), var(--purple));
+  border-color: transparent;
+}
+
+.conv__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.conv__units {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+  gap: var(--space-2);
+}
+
+.conv__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.conv__label {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.conv__select,
+.conv__input {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 var(--space-3);
+  font: inherit;
+  font-size: 16px; /* iOS zoom এড়াতে কমপক্ষে 16px */
+  color: var(--text);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.conv__select {
+  background-image: linear-gradient(45deg, transparent 50%, var(--text-muted) 50%),
+    linear-gradient(135deg, var(--text-muted) 50%, transparent 50%);
+  background-position: calc(100% - 18px) 55%, calc(100% - 13px) 55%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  padding-right: 32px;
+}
+
+.conv__select:focus-visible,
+.conv__input:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.conv__input--error {
+  border-color: var(--error);
+}
+
+.conv__swap {
+  align-self: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 0;
+  font-size: 20px;
+  color: #fff;
+  background: linear-gradient(180deg, var(--purple), #6D3FD6);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform var(--transition);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.conv__swap:active {
+  transform: rotate(180deg) scale(0.95);
+}
+
+.conv__result-box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-4);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.conv__result {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text);
+  word-break: break-all;
+}
+
+.conv__result--empty {
+  color: var(--text-muted);
+}
+
+.conv__error {
+  min-height: 1.2em;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--error);
+}
+
+.conv__actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.conv__btn {
+  min-height: 44px;
+  padding: 0 var(--space-5);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+.conv__btn--ghost {
+  color: var(--purple-soft);
+  background: transparent;
+  border: 1px solid var(--border);
+}
+
+/* Text Toolkit ------------------------------------------------------------ */
+
+.tt {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 460px;
+  margin: 0 auto;
+}
+
+.tt__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.tt__label {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.tt__textarea {
+  width: 100%;
+  min-height: 160px;
+  padding: var(--space-3);
+  font: inherit;
+  font-size: 16px; /* iOS zoom এড়াতে কমপক্ষে 16px */
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  resize: vertical;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.tt__textarea:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.tt__textarea--error {
+  border-color: var(--error);
+}
+
+.tt__counter {
+  font-size: 13px;
+  color: var(--text-muted);
+  text-align: right;
+}
+
+.tt__counter--over {
+  color: var(--error);
+  font-weight: 600;
+}
+
+.tt__error {
+  min-height: 1.2em;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--error);
+}
+
+.tt__actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-2);
+}
+
+.tt__btn {
+  min-height: 46px;
+  padding: 0 var(--space-2);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--transition), opacity var(--transition);
+}
+
+.tt__btn:active {
+  transform: scale(0.97);
+}
+
+.tt__btn:disabled,
+.tt__case:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.tt__btn--primary {
+  color: #fff;
+  background: linear-gradient(90deg, var(--blue), var(--purple));
+  border: none;
+}
+
+.tt__btn--ghost {
+  color: var(--purple-soft);
+  background: transparent;
+  border: 1px solid var(--border);
+}
+
+.tt__cases {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-2);
+}
+
+.tt__case {
+  min-height: 44px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--transition), background var(--transition), color var(--transition);
+}
+
+.tt__case:active {
+  transform: scale(0.97);
+}
+
+/* কোন কেস বোতাম সক্রিয় তা স্পষ্ট দেখাতে */
+.tt__case--active {
+  color: #fff;
+  background: linear-gradient(90deg, var(--blue), var(--purple));
+  border-color: transparent;
+}
+
+.tt__case:focus-visible,
+.tt__btn:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.tt__stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-2);
+}
+
+.tt__stat {
+  padding: var(--space-3);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.tt__stat:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.tt__stat-value {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.tt__stat-label {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.tt__feedback {
+  min-height: 1.3em;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.tt__feedback--ok {
+  color: var(--success);
+}
+
+.tt__feedback--error {
+  color: var(--error);
+}
+/* ==========================================================
+   QR Generator (Sub-step 5.9.3.2) — শুধু .qrg scope
+   Mobile-first, premium dark. অন্য টুলের CSS প্রভাবিত হয় না।
+   ========================================================== */
+
+.qrg {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-x: hidden;
+  font-family: var(--font-sans);
+  color: var(--text);
+}
+
+.qrg *,
+.qrg *::before,
+.qrg *::after {
+  box-sizing: border-box;
+}
+
+/* ---------- মোড ও আকার: segmented selector ---------- */
+.qrg__modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: var(--space-1);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.qrg__chip {
+  flex: 1 1 auto;
+  min-height: 40px;
+  padding: var(--space-2) var(--space-3);
+  appearance: none;
+  -webkit-appearance: none;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition), border-color var(--transition);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.qrg__chip:hover:not(:disabled) {
+  color: var(--text);
+}
+
+.qrg__chip--active {
+  background: linear-gradient(135deg, var(--purple), var(--purple-soft));
+  color: var(--text);
+  box-shadow: 0 4px 14px rgba(139, 92, 246, 0.35);
+}
+
+.qrg__chip:focus-visible {
+  outline: 2px solid var(--purple-soft);
+  outline-offset: 2px;
+}
+
+.qrg__chip:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ---------- ইনপুট ফিল্ড ---------- */
+.qrg__fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.qrg__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.qrg__field[hidden] {
+  display: none;
+}
+
+.qrg__label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.qrg__input {
+  width: 100%;
+  min-height: 46px;
+  padding: var(--space-3) var(--space-4);
+  appearance: none;
+  -webkit-appearance: none;
+  background: var(--bg-secondary);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font: inherit;
+  font-size: 16px; /* iOS/Android zoom এড়াতে */
+  line-height: 1.4;
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+textarea.qrg__input {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.qrg__input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+
+.qrg__input:focus,
+.qrg__input:focus-visible {
+  border-color: var(--purple);
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.25);
+}
+
+.qrg__input:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* select-এর তীর (native তীর রাখা, শুধু ডিজাইন মিলিয়ে) */
+select.qrg__select {
+  padding-right: var(--space-6);
+  background-image: linear-gradient(45deg, transparent 50%, var(--text-muted) 50%),
+    linear-gradient(135deg, var(--text-muted) 50%, transparent 50%);
+  background-position: calc(100% - 18px) 55%, calc(100% - 13px) 55%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  cursor: pointer;
+}
+
+/* ---------- লোগো আপলোড ---------- */
+.qrg__logo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  background: var(--card);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-lg);
+  transition: border-color var(--transition);
+}
+
+.qrg__logo:hover {
+  border-color: var(--purple-soft);
+}
+
+.qrg__file {
+  width: 100%;
+  font: inherit;
+  font-size: 14px;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.qrg__file::file-selector-button {
+  margin-right: var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  appearance: none;
+  border: 1px solid var(--purple);
+  border-radius: 10px;
+  background: rgba(139, 92, 246, 0.15);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.qrg__file:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.qrg__hint {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- বাটন (সাধারণ ও প্রাথমিক) ---------- */
+.qrg__btn {
+  min-height: 44px;
+  padding: var(--space-3) var(--space-4);
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform var(--transition), background var(--transition), border-color var(--transition), opacity var(--transition);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.qrg__btn:hover:not(:disabled) {
+  border-color: var(--purple-soft);
+}
+
+.qrg__btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.qrg__btn:focus-visible {
+  outline: 2px solid var(--purple-soft);
+  outline-offset: 2px;
+}
+
+.qrg__btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.qrg__btn--primary {
+  width: 100%;
+  min-height: 52px;
+  border: none;
+  background: linear-gradient(135deg, var(--purple), var(--purple-soft));
+  color: var(--text);
+  font-size: 16px;
+  box-shadow: 0 6px 20px rgba(139, 92, 246, 0.35);
+}
+
+.qrg__btn--primary:hover:not(:disabled) {
+  box-shadow: 0 8px 26px rgba(139, 92, 246, 0.45);
+}
+
+.qrg__btn--ghost {
+  background: transparent;
+}
+
+.qrg__logo .qrg__btn--ghost {
+  align-self: flex-start;
+  min-height: 40px;
+  color: var(--text-muted);
+}
+
+/* ---------- Export বাটন: দুই কলাম (ছোট স্ক্রিন) ---------- */
+.qrg__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+.qrg__actions .qrg__btn {
+  width: 100%;
+  min-width: 0;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.2;
+}
+
+/* ---------- Status বার্তা ---------- */
+.qrg__status {
+  min-height: 1.4em;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+.qrg__status--ok {
+  color: var(--success);
+}
+
+.qrg__status--error {
+  color: var(--error);
+}
+
+/* ---------- প্রিভিউ কার্ড ---------- */
+.qrg__preview {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 0;
+}
+
+.qrg__preview:empty {
+  display: none;
+}
+
+.qrg__preview {
+  padding: var(--space-4);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.qrg__img {
+  display: block;
+  width: min(100%, 320px);
+  height: auto;
+  aspect-ratio: 1 / 1;
+  background: #ffffff; /* QR-এর সাদা পটভূমি অপরিবর্তিত */
+  border-radius: var(--radius-md);
+  image-rendering: pixelated;
+  object-fit: contain;
+}
+
+/* ---------- Tablet ও ডেস্কটপ ---------- */
+@media (min-width: 600px) {
+  .qrg__modes {
+    flex-wrap: nowrap;
+  }
+
+  .qrg__fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .qrg__fields .qrg__field:has(textarea),
+  .qrg__fields .qrg__field[data-wide] {
+    grid-column: 1 / -1;
+  }
+
+  .qrg__actions {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+cd "/storage/emulated/0/Download/Nexora-main/Nexora-main/css"
+cat >> tools.css << 'PWGEOF'
+
+/* ==========================================================
+   Password Generator (PG.4) — শুধু .pwg scope
+   Mobile-first, NEXORA dark palette। অন্য টুলের CSS প্রভাবিত হয় না।
+   ========================================================== */
+
+.pwg {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-x: hidden;
+  font-family: var(--font-sans);
+  color: var(--text);
+}
+
+.pwg *,
+.pwg *::before,
+.pwg *::after {
+  box-sizing: border-box;
+}
+
+.pwg__block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+  background: #171827;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.pwg__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pwg__label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.pwg__value {
+  min-width: 40px;
+  padding: 4px 10px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  background: rgba(139, 92, 246, 0.18);
+  border: 1px solid rgba(139, 92, 246, 0.4);
+  border-radius: 10px;
+}
+
+.pwg__range {
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  cursor: pointer;
+  touch-action: pan-x;
+}
+
+.pwg__range::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #8B5CF6, #38BDF8);
+}
+
+.pwg__range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  margin-top: -9px;
+  border-radius: 50%;
+  background: #F8FAFC;
+  border: 3px solid #8B5CF6;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.pwg__range::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #8B5CF6, #38BDF8);
+}
+
+.pwg__range::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #F8FAFC;
+  border: 3px solid #8B5CF6;
+}
+
+.pwg__range:focus-visible {
+  outline: 2px solid #A78BFA;
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+.pwg__check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 6px 4px;
+  font-size: 15px;
+  color: var(--text);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pwg__check input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 auto;
+  margin: 0;
+  accent-color: #8B5CF6;
+  cursor: pointer;
+}
+
+.pwg__check input[type="checkbox"]:focus-visible {
+  outline: 2px solid #A78BFA;
+  outline-offset: 3px;
+}
+
+.pwg__btn {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 16px;
+  appearance: none;
+  -webkit-appearance: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: #171827;
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform var(--transition), background var(--transition), border-color var(--transition), opacity var(--transition);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pwg__btn:hover:not(:disabled) {
+  border-color: #A78BFA;
+}
+
+.pwg__btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.pwg__btn:focus-visible {
+  outline: 2px solid #A78BFA;
+  outline-offset: 2px;
+}
+
+.pwg__btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.pwg__btn--primary {
+  border: none;
+  background: linear-gradient(135deg, #8B5CF6, #A78BFA);
+  color: #F8FAFC;
+  font-size: 16px;
+  box-shadow: 0 6px 20px rgba(139, 92, 246, 0.35);
+}
+
+.pwg__btn--primary:hover:not(:disabled) {
+  box-shadow: 0 8px 26px rgba(139, 92, 246, 0.45);
+}
+
+.pwg__output {
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 14px;
+  appearance: none;
+  -webkit-appearance: none;
+  background: #090B13;
+  color: #F8FAFC;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 16px;
+  letter-spacing: 0.04em;
+  outline: none;
+  word-break: break-all;
+}
+
+.pwg__output::placeholder {
+  color: var(--text-muted);
+  opacity: 0.7;
+  letter-spacing: normal;
+  font-family: var(--font-sans);
+}
+
+.pwg__output:focus-visible {
+  border-color: #8B5CF6;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.25);
+}
+
+.pwg__bar {
+  width: 100%;
+  height: 8px;
+  overflow: hidden;
+  background: #090B13;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+
+.pwg__fill {
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+  background: var(--text-muted);
+  transition: width 200ms ease, background 200ms ease;
+}
+
+.pwg__fill--weak {
+  background: var(--error);
+}
+
+.pwg__fill--fair {
+  background: var(--warning);
+}
+
+.pwg__fill--good {
+  background: var(--blue);
+}
+
+.pwg__fill--strong {
+  background: var(--success);
+}
+
+.pwg__hint {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+.pwg__status {
+  min-height: 1.4em;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+.pwg__status--ok {
+  color: var(--success);
+}
+
+.pwg__status--error {
+  color: var(--error);
+}
+
+@media (min-width: 600px) {
+  .pwg {
+    max-width: 560px;
+    margin: 0 auto;
+  }
+}
+PWGEOF
